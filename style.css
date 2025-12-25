@@ -1,0 +1,1536 @@
+@font-face {
+    font-family: Montserrat-Bold;
+    src: url(./fonts/Montserrat-Bold.ttf);
+}
+
+@font-face {
+    font-family: Montserrat-Light;
+    src: url(./fonts/Montserrat-Light.ttf);
+}
+
+@font-face {
+    font-family: Montserrat-Regular;
+    src: url(./fonts/Montserrat-Regular.ttf);
+}
+
+*
+{
+    padding: 0;
+    margin: 0;
+    font-family: Montserrat-Regular;
+}
+
+body.modal-open {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width);
+}
+
+.head
+{
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    position: fixed; /* Меняем absolute на fixed */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    
+    /* Начальное состояние: прозрачный фон */
+    background-color: transparent; 
+    color: #fff;
+    
+    /* Плавный переход цвета */
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Класс, который добавит JS при скролле */
+.head.scrolled {
+    background-color: #2c2c2c; /* Ваш темный цвет */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Добавим небольшую тень для объема */
+}
+
+.head-wrapper
+{
+    height: 100%;
+    width: 100%;
+    max-width: 1280px;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo
+{
+    max-width: 120px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Montserrat-Bold;
+    font-size: 32px;
+    letter-spacing: 1px;
+    z-index: 10;
+}
+
+.header-span
+{
+    color: #57d8ff;
+}
+
+.header-nav
+{
+    width: 760px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-a
+{
+    text-decoration: none;
+    font-size: 17.5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 20px;
+    padding-top: 20px;
+    border-radius: 5px;
+    font-family: Montserrat-Bold;
+    letter-spacing: 1px;
+    color: #fff;
+    transition: all 0.3s ease-out;
+}
+
+.header-nav-a-block
+{
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    transition: all 0.3s ease-out;
+}
+
+.header-block-nav
+{
+    position: absolute;
+    top: 160%;
+    left: 12%;
+    width: 180px;
+    height: auto;
+    background-color: #fff;
+    border-top: 3px solid #57d8ff;
+    border-radius: 8px;
+    flex-direction: column;
+    display: flex;
+    transition: all 0.3s ease-out;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(5px);
+}
+
+.header-block-nav-a
+{
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #424242;
+    transition: all 0.3s ease-out;
+}
+
+.header-nav-a-block:hover .header-block-nav
+{
+    visibility: visible;
+    transition: all 0.3s ease-out;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header-block-nav-a:hover
+{
+    color: #57d8ff;
+    transition: all 0.3s ease-out;
+}
+
+.header-a:hover
+{
+    color: #57d8ff;
+    transition: all 0.3s ease-out;
+}
+
+.header-burger {
+    display: none;
+    width: 30px;
+    height: 20px;
+    position: relative;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.header-burger span, 
+.header-burger::before, 
+.header-burger::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.header-burger::before { top: 0; }
+.header-burger span { top: 9px; }
+.header-burger::after { bottom: 0; }
+
+/* Анимация крестика при активации */
+.header-burger.active::before { transform: rotate(45deg); top: 9px; }
+.header-burger.active span { opacity: 0; }
+.header-burger.active::after { transform: rotate(-45deg); bottom: 9px; }
+
+.main
+{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #7c7c7c;
+    color: #fff;
+    position: relative; /* Чтобы видео позиционировалось относительно секции */
+    overflow: hidden;
+}
+
+.main-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1; /* Видео на нижнем слое */
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    /* Затемнение видео, чтобы текст читался лучше */
+    filter: brightness(40%); 
+}
+
+.main-wrapper
+{
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    z-index: 2
+}
+
+.main-title
+{
+    width: 100%;
+    max-width: 700px;    
+    font-size: 48px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.main-span
+{
+    color: #57d8ff;
+    font-family: Montserrat-Bold;
+}
+
+.main-subtitle
+{
+    width: 100%;
+    font-size: 21px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.main-text
+{
+    text-align: center;
+    font-size: 18px;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.main-button-block
+{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.main-a
+{
+    width: 180px;
+    height: 30px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: aliceblue;
+    text-decoration: none;
+    border-radius: 15px;
+    border: 2px solid #57d8ff;
+    font-family: Montserrat-Bold;
+    transition: all 0.3s ease-out;
+}
+
+.main-a-1
+{
+    background-color: #57d8ff;
+    color: #fff;
+}
+
+.main-a-1:hover
+{
+    transform: translateY(-3px);
+    background-color: #47afce00;
+    color: #57d8ff;
+    transition: all 0.3s ease-out;
+}
+
+.main-a-2
+{
+    background-color: #ffffff00;
+    color:#57d8ff
+}
+
+.main-a-2:hover
+{
+    transform: translateY(-3px);
+    background-color: #57d8ff;
+    color: #fff;
+    transition: all 0.3s ease-out;
+}
+
+.showcase
+{
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.showcase-wrapper
+{
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.showcase-title
+{
+    font-family: Montserrat-Bold;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.showcase-box
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.showcase-case
+{
+    width: 28%;
+    height: auto;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 40px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 2px 8px #0000001a;
+    transition: all 0.3s ease-out;
+}
+
+.showcase-case:hover
+{
+    transform: translateY(-3px);
+    box-shadow: 0 2px 8px #00000033;
+    transition: all 0.3s ease-out;
+}
+
+.showcase-case:hover img
+{
+    transform: scale(1.1);
+    transition: all 0.5s ease-out;
+}
+
+.showcase-img-border
+{
+    max-width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+
+.showcase-img
+{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease-out;
+}
+
+.showcase-case-box
+{
+    padding: 10px 15px;
+    max-width: 100%;
+    height: auto;
+}
+
+.showcase-case-title
+{
+    font-family: Montserrat-Bold;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.showcase-case-text
+{
+    margin-bottom: 5px;
+}
+
+.showcase-price
+{
+    margin-top: 8px;
+    margin-bottom: 12px;
+    font-size: 25px;
+    font-family: Montserrat-Bold;
+    color: #57d8ff;
+}
+
+.showcase-a
+{
+    text-decoration: none;
+    border-radius: 18px;
+    width: 100%;
+    height: 40px;
+    background-color: #57d8ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border: 2px solid #57d8ff;
+    transition: all 0.3s ease-out;
+}
+
+.showcase-a:hover
+{
+    background-color: #00000000;
+    transition: all 0.3s ease-out;
+    color: #57d8ff;
+}
+
+.service
+{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.service-wrapper
+{
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-title
+{
+    width: 100%;
+    text-align: center;
+    font-size: 40px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 40px;
+}
+
+.service-block
+{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.service-case
+{
+    width: calc(33.333% - 60px);
+    border-top: 3px solid #57d8ff;
+    height: auto;
+    padding: 10px 0 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px #0000001a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 8px;
+    transition: all 0.3s ease-out;
+}
+
+.service-case:hover
+{
+    transform:translateY(-3px);
+    transition: all 0.3s ease-out;
+    box-shadow: 0 2px 8px #00000033;
+}
+
+.service-icon
+{
+    font-size: 40px;
+    width: 80px !important;
+    height: 80px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0 20px;
+    color: #57d8ff;
+}
+
+.service-case-title
+{
+    font-family: Montserrat-Bold;
+    font-size: 22px;
+    margin-bottom: 10px;
+    max-width: 100%;
+}
+
+.service-case-text
+{
+    padding:15px 20px;
+    max-width: 100%;
+}
+
+.trade
+{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    padding: 80px 0px;
+    background-color: #f8f9fa;
+}
+
+.trade-wrapper
+{
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.trade-example
+{
+    width: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.trade-img
+{
+    max-height: 215px;
+    animation: pulse 5s ease-in-out infinite;
+}
+
+.trade-img-old
+{
+    margin-bottom: 40px;
+    animation-delay: -2.5s;
+}
+
+.trade-example-arraow
+{
+    font-size: 40px;
+    position: absolute;
+    top: 48%;
+    color: #57d8ff;
+}
+
+@keyframes pulse 
+{
+    0%, 100% {
+    transform: scale(0.9); /* Уменьшенный размер */
+    opacity: 0.3;          /* Тусклый цвет */
+  }
+  50% {
+    transform: scale(1); /* Увеличенный размер */
+    opacity: 1;            /* Яркий цвет */
+  }    
+}
+
+.trade-block
+{
+    width: 70%;
+}
+
+.tarde-title
+{
+    width: 100%;
+    font-size: 40px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 20px;
+}
+
+.tarde-title-span
+{
+    color: #57d8ff;
+    font-family: Montserrat-Bold;
+}
+
+.trade-subtitle
+{
+    font-size: 18px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 20px;
+}
+
+.trade-text
+{
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.trade-a
+{
+    margin-top: 60px;
+    width: 40%;
+    height: 50px;
+    border: 3px solid #57d8ff;
+    background-color: #57d8ff;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    font-size: 18px;
+    font-family: Montserrat-Bold;
+    color: #ffffff;
+    transition: all 0.3s ease-out;
+}
+
+.trade-a:hover
+{
+    background-color: #00000000;
+    color: #57d8ff;
+    transition: all 0.3s ease-out;
+}
+
+.team {
+    width: 100%;
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.team-wrapper {
+    width: 100%;
+    max-width: 1240px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-title {
+    font-size: 40px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.team-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 50px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.team-block {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.team-card {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px #0000001a;
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 8px #00000033;
+}
+
+.team-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+}
+
+.team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-name {
+    font-size: 20px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 5px;
+}
+
+.team-role {
+    font-size: 14px;
+    color: #57d8ff;
+    margin-bottom: 15px;
+}
+
+.team-text {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.reviews {
+    width: 100%;
+    padding: 80px 0;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.reviews-wrapper {
+    width: 100%;
+    max-width: 1240px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.reviews-title {
+    font-size: 40px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 10px;
+}
+
+.reviews-subtitle {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+.reviews-slider {
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.review-card {
+    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin: 15px;
+    height: 100%;
+}
+
+.review-text {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.review-author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    color: #777;
+}
+
+.review-author strong {
+    color: #000;
+}
+
+.contact {
+    width: 100%;
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.contact-wrapper {
+    max-width: 800px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 40px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 15px;
+}
+
+.contact-subtitle {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.but {
+    padding: 18px 40px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    background-color: #57d8ff;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.but:hover {
+    background-color: #3cc3ea;
+}
+
+
+/* POPUP */
+
+.form-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.form-back.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.form-container {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    padding: 30px 25px;
+    position: relative;
+    transition: all 0.3s ease-out;
+    transform: translateY(40px) scale(0.95);
+    opacity: 0;
+}
+
+.form-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 26px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-out;
+}
+
+.form-back.active .form-container {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.form-title {
+    font-size: 24px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form input,
+.form textarea {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.form textarea {
+    resize: none;
+    height: 120px;
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.form-submit {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background-color: #57d8ff;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-submit:hover {
+    background-color: #3cc3ea;
+}
+
+.footer {
+    width: 100%;
+    background-color: #111;
+    color: #ccc;
+    padding-top: 60px;
+}
+
+.footer-wrapper {
+    max-width: 1240px;
+    padding: 0 20px 40px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 40px;
+}
+
+.footer-logo {
+    font-size: 32px;
+    font-family: Montserrat-Bold;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #aaa;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-family: Montserrat-Bold;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #57d8ff;
+}
+
+.footer-contact {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.footer-socials {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    font-size: 20px;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #57d8ff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+}
+
+.footer-bottom a {
+    color: #777;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.footer-bottom a:hover {
+    color: #57d8ff;
+}
+
+@media (max-width: 1200px) {
+    .showcase-case {
+        width: 45%; /* Переходим на 2 колонки */
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+    
+    .showcase-box {
+        justify-content: center; /* Центрируем карточки, если их меньше в ряду */
+    }
+
+    .service-block {
+        justify-content: center; /* Центрируем, если карточки не заполняют ряд */
+    }
+
+    .service-case {
+        /* Переход на 2 карточки в ряд */
+        width: calc(50% - 30px); 
+    }
+}
+
+@media (max-width: 1024px) {
+    .header-burger {
+        display: block; /* Показываем бургер */
+    }
+
+    .header-nav {
+        position: fixed;
+        top: -100%; /* Прячем меню выше экрана */
+        left: 0;
+        width: 100%;
+        height: auto;
+        background-color: #2c2c2c;
+        flex-direction: column; /* Ссылки в столбик */
+        margin: 80px 0 10px;
+        transition: all 0.4s ease;
+        justify-content: flex-start;
+        overflow-y: auto;
+        z-index: 5;
+    }
+
+    .header-nav.active {
+        top: 0; /* Выдвигаем при активации */
+    }
+
+    .header-a {
+        width: 100%;
+        text-align: center;
+        font-size: 20px;
+        padding: 15px 0;
+    }
+
+    .header-nav-a-block
+    {
+        margin: 15px 0;
+    }
+
+    /* Адаптация выпадающего списка */
+    .header-nav-a-block {
+        width: 100%;
+        text-align: center;
+    }
+
+    .header-block-nav {
+        position: static; /* В мобильной версии список внутри потока */
+        width: 100%;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        background-color: #3d3d3d;
+        display: none; /* Скрыто по умолчанию */
+        border-top: none;
+        transition: all 0.3s ease-out;
+        margin-top: 15px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+    }
+
+    .header-nav-a-block:hover .header-block-nav {
+        display: flex;
+        transition: all 0.3s ease-out;
+    }
+
+    .header-nav-a-block:hover{
+        margin-bottom: 0;
+    }
+
+    .header-block-nav-a {
+        color: #fff;
+        padding: 12px;
+        border-bottom: 1px solid #444;
+    }
+
+    .main-title {
+        font-size: 38px; /* Немного уменьшаем заголовок на планшетах */
+        max-width: 600px;
+    }
+
+    .trade-wrapper {
+        gap: 30px;
+        padding: 0 20px;
+    }
+
+    .trade-block {
+        width: 60%; /* Увеличиваем текстовый блок на средних экранах */
+    }
+
+    .tarde-title {
+        font-size: 34px;
+    }
+
+    .team-block {
+        /* Переходим на 2 колонки на планшетах */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .review-card
+    {
+        width: 20%;
+    }
+    
+    .footer-wrapper {
+        /* Переходим на 2 колонки: бренд и контакты станут шире */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    .trade-wrapper {
+        flex-direction: column; /* Картинки теперь сверху, текст снизу */
+        align-items: center;
+        text-align: center;
+    }
+
+    .trade-block {
+        width: 100%; /* Текст на всю ширину */
+    }
+
+    .trade-example {
+        flex-direction: row; /* На планшетах картинки ставим в ряд */
+        gap: 40px;
+        margin-bottom: 30px;
+    }
+
+    .trade-img-old {
+        margin-bottom: 0; /* Убираем нижний отступ, так как теперь они в ряд */
+    }
+
+    .trade-example-arraow {
+        position: static; /* Убираем абсолютное позиционирование */
+        transform: rotate(-90deg); /* Поворачиваем стрелку вправо */
+    }
+
+    .trade-a {
+        width: 280px; /* Кнопка фиксированной ширины по центру */
+        margin: 40px auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        height: auto;
+        padding-top: 120px; /* Делаем место под фиксированный хедер */
+        padding-bottom: 60px;
+        min-height: 100vh; /* Чтобы секция все равно была на весь экран */
+    }
+
+    .main-title {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .main-subtitle {
+        font-size: 19px;
+    }
+
+    .main-text {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .main-button-block {
+        flex-direction: column; /* Кнопки в столбик */
+        align-items: center;
+        gap: 15px; /* Расстояние между кнопками */
+    }
+
+    .main-a {
+        width: 100%; /* Кнопки на всю ширину контейнера */
+        max-width: 280px; /* Но не слишком широкие */
+        padding: 15px 10px;
+    }
+
+    .showcase {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .showcase-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .showcase-case {
+        width: 100%; /* На мобильных одна карточка в ряд */
+        max-width: 350px; /* Чтобы карточка не была слишком огромной на весь экран */
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .showcase-case-title {
+        font-size: 20px;
+    }
+
+    .showcase-price {
+        font-size: 22px;
+    }
+
+    .service {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .service-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .service-wrapper {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .service-case {
+        /* На мобильных устройствах — 1 карточка в ряд */
+        width: 100%;
+        max-width: 400px; /* Ограничиваем ширину для эстетики */
+        margin: 0 auto;
+    }
+
+    .team {
+        padding: 60px 0;
+    }
+
+    .team-title {
+        font-size: 32px;
+    }
+
+    .team-subtitle {
+        font-size: 16px;
+        margin-bottom: 40px;
+    }
+
+    .team-block {
+        /* На мобильных — 1 карточка в ряд */
+        grid-template-columns: 1fr;
+        max-width: 450px; /* Чтобы карточки не были слишком широкими */
+        margin: 0 auto;
+    }
+
+    .reviews {
+        padding: 60px 0;
+    }
+
+    .reviews-title {
+        font-size: 32px;
+    }
+
+    .reviews-subtitle {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .review-card {
+        padding: 25px 20px;
+        margin: 10px; /* Уменьшаем внешние отступы */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .review-text {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .contact {
+        padding: 60px 0;
+    }
+
+    .contact-title {
+        font-size: 32px;
+    }
+
+    .contact-subtitle {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    /* Делаем кнопку более подходящей для пальца */
+    .but {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 30px;
+    }
+
+    /* Настройка попапа */
+    .form-container {
+        width: 95%; /* Почти на всю ширину */
+        padding: 40px 20px 25px; /* Больше отступ сверху для крестика */
+        max-height: 95vh; /* Чтобы не вылезало за экран */
+        overflow-y: auto; /* Если телефон маленький, форму можно будет скроллить */
+    }
+
+    .form-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-close {
+        top: 10px;
+        right: 15px;
+        font-size: 30px; /* Крупнее, чтобы легче попасть пальцем */
+    }
+
+    .footer {
+        padding-top: 40px;
+    }
+
+    .footer-wrapper {
+        /* Все колонки выстраиваются в один столбец */
+        grid-template-columns: 1fr;
+        text-align: center; /* Центрируем контент для мобилок */
+        gap: 30px;
+    }
+
+    .footer-socials {
+        justify-content: center; /* Центрируем иконки соцсетей */
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-bottom a {
+        margin-left: 0;
+    }
+}
+
+/* Совсем мелкие правки для телефонов */
+@media (max-width: 480px) {
+    .header-logo {
+        font-size: 26px;
+    }
+
+    .main-title {
+        font-size: 26px; /* Еще меньше для телефонов */
+    }
+
+    .main-subtitle {
+        font-size: 17px;
+    }
+
+    .main-text {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .showcase-title {
+        font-size: 28px;
+    }
+    
+    .showcase-case {
+        max-width: 100%; /* На совсем маленьких экранах разрешаем полную ширину */
+    }
+
+    .showcase-case-box {
+        padding: 15px; /* Увеличиваем область нажатия кнопок */
+    }
+
+    .service-title {
+        font-size: 28px;
+    }
+
+    .service-icon {
+        width: 70px !important;
+        height: 70px;
+        font-size: 32px;
+        margin: 20px 0 15px;
+    }
+
+    .service-case-title {
+        font-size: 19px;
+        padding: 0 10px;
+    }
+
+    .service-case-text {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .trade {
+        padding: 60px 0;
+    }
+
+    .tarde-title {
+        font-size: 28px;
+    }
+
+    .trade-subtitle {
+        font-size: 16px;
+    }
+
+    .trade-text {
+        font-size: 14px;
+        text-align: left; /* Текст шагов лучше оставить по левому краю для читаемости */
+    }
+
+    .trade-example {
+        flex-direction: column; /* На маленьких телефонах снова в столбик */
+        gap: 20px;
+    }
+
+    .trade-example-arraow {
+        transform: rotate(0deg); /* Стрелка снова смотрит вниз */
+    }
+
+    .trade-img {
+        max-height: 160px; /* Уменьшаем картинки, чтобы не занимали весь экран */
+    }
+
+    .team-title {
+        font-size: 28px;
+    }
+
+    .team-photo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .team-card {
+        padding: 25px 15px;
+    }
+
+    .team-text {
+        font-size: 14px;
+    }
+
+    .reviews-title {
+        font-size: 28px;
+    }
+    
+    /* Делаем точки (dots) чуть крупнее для удобства нажатия пальцем */
+    .slick-dots li button:before {
+        font-size: 12px !important;
+        color: #57d8ff !important;
+    }
+    
+    .slick-dots {
+        bottom: -35px; /* Смещаем точки ниже, чтобы не перекрывали карточку */
+    }
+
+    .contact-title {
+        font-size: 28px;
+    }
+
+    .form input, .form textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .form-check {
+        font-size: 13px;
+    }
+
+    .form-check span {
+        text-align: left;
+    }
+
+    .footer-logo {
+        font-size: 28px;
+    }
+
+    .footer-text {
+        font-size: 14px;
+    }
+
+    .footer-title {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+}
+
